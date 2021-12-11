@@ -52,4 +52,4 @@
 
 ### 遇到问题
 
-  [New Issue](../issues/new)
++ [New Issue](../issues/new)
