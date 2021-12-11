@@ -27,7 +27,7 @@
 
 # 定时任务
 
-### crontab 内容格式为  
+### crontab 内容格式  
 
   ```
   * * * * * python /srv/miuitask.py
