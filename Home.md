@@ -3,6 +3,6 @@
 
 ## 食用方法
 + 直接运行
-  参考 [README.md](https://github.com/0-8-4/miui-auto-tasks/blob/master/README.md)
+  参考 [README.md](../blob/master/README.md)
 + Docker 运行
   参考 [Run on Docker](./Run-on-Docker)
