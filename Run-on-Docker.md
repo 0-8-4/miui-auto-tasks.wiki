@@ -37,7 +37,7 @@
 
 + 若 自行构建镜像，修改 Dockerfile 相关内容
 
-+ 若 使用 Dockerhub 镜像，创建 crontab 文件并挂载到容器 `/var/spool/cron/crontabs/root`
++ 若 使用 [Dockerhub 镜像](https://hub.docker.com/r/o1si/miui-auto-tasks)，创建 crontab 文件并挂载到容器 `/var/spool/cron/crontabs/root`
 
 ### Example
 
