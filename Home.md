@@ -87,11 +87,11 @@ ENHANCED_MODE='N'
 1. 拉取镜像  
   `docker pull o1si/miui-auto-tasks:latest`
 2. 编辑 `config.yaml` 配置文件，挂载到容器 `/srv/config.yaml` 并运行  
-   ```
-   docker run -d \
-   -v /path/to/config.env:/srv/config.env \
-   o1si/miui-auto-tasks:latest
-   ```
+```
+docker run -d \
+-v /path/to/config.env:/srv/config.env \
+o1si/miui-auto-tasks:latest
+```
 **注意**：默认将于每天 04:00 进行签到  
 
 **定时任务**  
