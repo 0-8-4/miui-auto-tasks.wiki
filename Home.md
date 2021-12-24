@@ -83,7 +83,7 @@ ENHANCED_MODE='N'
 
 **注意**：确保当前安装的 Python 版本 >= 3.6
 
-### Docker 容器执行
+### Docker
 1. 拉取镜像  
   `docker pull o1si/miui-auto-tasks:latest`
 2. 编辑 `config.yaml` 配置文件，挂载到容器 `/srv/config.yaml` 并运行
@@ -110,7 +110,7 @@ o1si/miui-auto-tasks:latest
 **Crontab 在线工具**
 - [crontab guru](https://crontab.guru/)
 
-### 腾讯云函数执行
+### 腾讯云函数
 云函数（Serverless Cloud Function，SCF）是腾讯提供的 Function-as-a-Service 服务。  
 
 1. 下载最新 [SCF Release]()
