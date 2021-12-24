@@ -8,7 +8,7 @@
 在第一次运行此脚本前，用浏览器在小米社区执行一次成功的登录操作，并将 `User-Agent` 写入配置文件
 
 ### 配置文件
-**MIUI Task** 从 v1.4 开始采用 [YAML](https://yaml.org/) 作为默认配置文件，但同时兼容旧版的 `condig.env` 配置文件
+**MIUI Task** 从 v1.4 开始采用 [YAML](https://yaml.org/) 作为默认配置文件，但同时兼容旧版的 `config.env` 配置文件
 
 `config.yaml` 支持为多账号进行配置，可根据以下配置文档进行配置，或使用 [MIUI Task Dashboard](https://o1si.github.io/miui-auto-tasks/) 生成配置文件  
 
