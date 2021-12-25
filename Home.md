@@ -87,6 +87,7 @@ ENHANCED_MODE='N'
 1. 拉取镜像  
   `docker pull o1si/miui-auto-tasks:latest`
 2. 编辑 `config.yaml` 配置文件，挂载到容器 `/srv/config.yaml` 并运行  
+  2.1 若使用 `config.env` 作为配置文件，需要修改挂载相关文件的参数
 ```
 docker run -d \
 -v /path/to/config.yaml:/srv/config.yaml \
