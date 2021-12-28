@@ -125,7 +125,7 @@ o1si/miui-auto-tasks:latest
   运行环境: `Python 3.6`  
 6. 上传 .zip 代码  
    提交方法: `本地上传zip包`
-   执行方法: `index.main_handler`  
+   执行方法: `miuitask.main_handler`  
 7. 设置触发器  
    触发版本: `默认流量`
    触发方式: `定时触发`
