@@ -114,7 +114,7 @@ o1si/miui-auto-tasks:latest
 ### 腾讯云函数
 云函数（Serverless Cloud Function，SCF）是腾讯提供的 Function-as-a-Service 服务。  
 
-1. 下载最新 [SCF Release]()
+1. 下载最新 [SCF Release](https://github.com/0-8-4/miui-auto-tasks/releases/latest/download/miui-auto-tasks-scf.zip)
 2. 解压并修改其中的 `config.yaml` 配置文件，并重新压缩为 .zip 格式
 3. 注册并开通 腾讯云 SCF 服务
 4. 新建自定义云函数  
