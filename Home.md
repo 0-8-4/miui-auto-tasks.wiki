@@ -1,11 +1,11 @@
 ## 简介
 
-**MIUI Task** 是一个适用于 小米社区3.0 自动完成 KPI 任务的脚本
+**MIUI Task** 是一个适用于 小米社区4.0 自动完成 KPI 任务的脚本
 
 
 ## 使用方法
 
-在第一次运行此脚本前，用浏览器在小米社区执行一次成功的登录操作，并将 `User-Agent` 写入配置文件
+在第一次运行此脚本前，在你想要部署MIUI Task的设备上用浏览器在小米社区执行一次成功的登录操作，并将浏览器的 `User-Agent` 写入配置文件
 
 ### 配置文件
 **MIUI Task** 从 v1.4 开始采用 [YAML](https://yaml.org/) 作为默认配置文件，但同时兼容旧版的 `config.env` 配置文件
@@ -18,10 +18,9 @@ accounts:
   - uid: 100000
     password: abc123
     user-agent: 'Mozilla/5.0 (Android 11; Mobile; rv:95.0) Gecko/95.0 Firefox/95.0'
-    board-id: 5462204
+    carrot-pull: false
     check-in: false
-    enhance-mode: false
-logging: false
+    browse-specialpage: false
 ```
 
 选项含义：
@@ -32,17 +31,18 @@ logging: false
 - user-agent  
   登录小米账户的浏览器 User-Agent  
   可用此 [工具](https://tool.chinaz.com/useragent) 查看当前浏览器的 User-Agent  
-- board-id  
-  要完成的任务板类型  
-  开发版内测 `5428803`，开发版公测 `5433318`，稳定版内测 `5462204`  
+- carrot-pull  
+  社区拔萝卜的开关，如需启用，将 `false` 改为 `true`
 - check-id  
-  社区签到的开关，如需启用，将 `false` 改为 `true`
-- enhance-mode  
-  增强模式，进行发帖等操作，获取更多积分
+  社区每日签到的开关，如需启用，将 `false` 改为 `true`
+- browse-specialpage  
+  浏览社区限时专题页的开关，如需启用，将 `false` 改为 `true`
 - logging  
   以文件形式归档执行日志
+- version  
+  用于检测配置文件版本是否满足脚本最低版本要求，请勿修改
 
-**注意**：一般情况下，本脚本只会执行3次发帖和回帖以及五次点赞的基本操作。根据小米社区相关规定，社区签到 与 增强模式 功能有可能导致封号
+**注意**：一般情况下，本脚本只会执行登录社区、三次点赞、三次浏览十秒帖子及浏览十秒个人主页成长值任务的基本操作。根据小米社区相关规定，社区签到 与 拔萝卜 等功能有可能导致封号
 
 若要为多个小米账号进行配置，参考以下配置：  
 ``` YAML
@@ -51,16 +51,16 @@ accounts:
   - uid: 100000
     password: abc123
     user-agent: 'Mozilla/5.0 (Android 11; Mobile; rv:95.0) Gecko/95.0 Firefox/95.0'
-    board-id: 5462204
+    carrot-pull: false
     check-in: false
-    enhance-mode: false
+    browse-specialpage: false
     # 账号 2
   - uid: 100001
     password: abc123
     user-agent: 'Mozilla/5.0 (Android 11; Mobile; rv:95.0) Gecko/95.0 Firefox/95.0'
-    board-id: 5462204
+    carrot-pull: false
     check-in: false
-    enhance-mode: false
+    browse-specialpage: false
 logging: false
 ```
 
@@ -69,25 +69,25 @@ logging: false
 MI_ID='100000'
 MI_PASSWORD='abc123'
 USER_AGENT='Mozilla/5.0 (Android 11; Mobile; rv:95.0) Gecko/95.0 Firefox/95.0'
-BOARD_ID='5462204'
 SIGN_IN='N'
 LOG_SAVE='N'
-ENHANCED_MODE='N'
+CARROT_PULL='N'
+BROWSE_SPECIALPAGE='N'
 ```
 
 ### 手动执行
 1. 安装依赖  
-  `pip install -r requirements.txt`  
+    `pip install -r requirements.txt`  
 2. 执行  
-  `python miuitask.py`
+    `python miuitask.py`
 
 **注意**：确保当前安装的 Python 版本 >= 3.6
 
 ### Docker
 1. 拉取镜像  
-  `docker pull o1si/miui-auto-tasks:latest`
+    `docker pull o1si/miui-auto-tasks:latest`
 2. 编辑 `config.yaml` 配置文件，挂载到容器 `/srv/config.yaml` 并运行  
-  2.1 若使用 `config.env` 作为配置文件，需要挂载到容器 `/srv/config.env`
+    2.1 若使用 `config.env` 作为配置文件，需要挂载到容器 `/srv/config.env`
 ```
 docker run -d \
 -v /path/to/config.yaml:/srv/config.yaml \
@@ -119,10 +119,10 @@ o1si/miui-auto-tasks:latest
 3. 注册并开通 腾讯云 SCF 服务
 4. 新建自定义云函数  
 5. 配置云函数  
-  函数类型: `事件函数`  
-  地域: `广州`  
-  部署方式: `代码部署`  
-  运行环境: `Python 3.6`  
+    函数类型: `事件函数`  
+    地域: `广州`  
+    部署方式: `代码部署`  
+    运行环境: `Python 3.6`  
 6. 上传 .zip 代码  
    提交方法: `本地上传zip包`  
    执行方法: `miuitask.main_handler`  
