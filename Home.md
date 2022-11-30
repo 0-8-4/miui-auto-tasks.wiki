@@ -16,11 +16,13 @@
 ``` YAML
 accounts:
   - uid: 100000
-    password: abc123
+    password: Abcd.1234
     user-agent: 'Mozilla/5.0 (Android 11; Mobile; rv:95.0) Gecko/95.0 Firefox/95.0'
     carrot-pull: false
     check-in: false
     browse-specialpage: false
+logging: false
+version: v1.5.2
 ```
 
 选项含义：
@@ -62,6 +64,7 @@ accounts:
     check-in: false
     browse-specialpage: false
 logging: false
+version: v1.5.2
 ```
 
 若不熟悉 YAML 格式，程序目前仍然支持旧版 `config.env` 配置：
@@ -73,6 +76,7 @@ SIGN_IN='N'
 LOG_SAVE='N'
 CARROT_PULL='N'
 BROWSE_SPECIALPAGE='N'
+VERSION="v1.5.2"
 ```
 
 ### 手动执行
