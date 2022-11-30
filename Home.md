@@ -67,7 +67,9 @@ logging: false
 version: v1.5.2
 ```
 
-若不熟悉 YAML 格式，程序目前仍然支持旧版 `config.env` 配置：
+若不熟悉 YAML 格式，程序目前仍然支持旧版 `config.env` 配置：  
+<p style="color:red">（请注意改格式的配置文件即将被启用，不再支持）</p>
+
 ``` Java
 MI_ID='100000'
 MI_PASSWORD='abc123'
