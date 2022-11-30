@@ -10,7 +10,7 @@
 ### 配置文件
 **MIUI Task** 从 v1.4 开始采用 [YAML](https://yaml.org/) 作为默认配置文件，但同时兼容旧版的 `config.env` 配置文件
 
-`config.yaml` 支持为多账号进行配置，可根据以下配置文档进行配置，或使用 [MIUI Task Dashboard](https://o1si.github.io/miui-auto-tasks/) 生成配置文件  
+`config.yaml` 支持为多账号进行配置，可根据以下配置文档进行配置，~~或使用 [MIUI Task Dashboard](https://o1si.github.io/miui-auto-tasks/) 生成配置文件~~ (该生成器由于代码丢失，暂时无法更新，目前生成器已为旧版无法使用)  
 
 默认配置文件的结构如下：  
 ``` YAML
