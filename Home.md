@@ -117,6 +117,27 @@ o1si/miui-auto-tasks:latest
 **Crontab 在线工具**
 - [crontab guru](https://crontab.guru/)
 
+### 青龙面板
+1. 确保你已安装并配置好[青龙面板](https://github.com/whyour/qinglong)  
+
+2. 在青龙面板的 `依赖管理` 中，依次使用下方名称新建三个类型为`Python3`的依赖  
+```
+requests
+python-dotenv
+PyYAML
+```
+**注意**：如依赖列表中已有上方三个依赖则无需重复建立  
+
+3. 在青龙面板的`订阅管理`中点击`新建订阅`，将下方命令参数复制到新建订阅窗口的`名称`中后手动设置定时规则，指定类型为`interval` `每 1 天`后点击确定，然后运行订阅
+
+```
+ql repo https://github.com/0-8-4/miui-auto-tasks.git miuitask utils|init utils|config master py|yaml
+```
+
+4. 在青龙面板的`脚本管理`中点击`0-8-4_miui-auto-tasks_master`文件夹，选中`config.yaml`文件，参照本Wiki的配置文件释义进行编辑并保存
+
+5. 在青龙面板的`定时任务`中运行名称为`miuitasks.py`的任务，查看日志检查确定成功运行即可
+
 ### 腾讯云函数
 云函数（Serverless Cloud Function，SCF）是腾讯提供的 Function-as-a-Service 服务。  
 
