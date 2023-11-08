@@ -8,7 +8,7 @@
 在第一次运行此脚本前，在你想要部署MIUI Task的设备上用浏览器在小米社区执行一次成功的登录操作，并将浏览器的 `User-Agent` 写入配置文件
 
 ### 配置文件
-**MIUI Task** 从 v1.4 开始采用 [YAML](https://yaml.org/) 作为默认配置文件，自 v1.6 不再兼容旧版的 `config.env` 配置文件
+**MIUI Task** 从 v1.4 开始采用 [YAML](https://yaml.org/) 作为默认配置文件，自 v1.6 开始不再兼容旧版的 `config.env` 配置文件
 
 `config.yaml` 支持为多账号进行配置，可根据以下配置文档进行配置，~~或使用 [MIUI Task Dashboard](https://o1si.github.io/miui-auto-tasks/) 生成配置文件~~ (该生成器由于代码丢失，暂时无法更新，目前生成器已为旧版无法使用)  
 
@@ -38,7 +38,7 @@ version: v1.6.0
 
 选项含义：
 - uid  
-  账户ID 非账户用户名或手机号  
+  账户ID，并非账户用户名或手机号  
 - password  
   账户的密码，也可以是其 MD5 哈希  
 - user-agent  
@@ -91,10 +91,10 @@ accounts:
     board-follow: false
     carrot-pull: false
 logging: false
-version: v1.5.2
+version: v1.6.0
 ```
 
-若不熟悉 YAML 格式，可使用 v1.5.3 该版本支持旧版 `config.env` 配置：  
+若不熟悉 YAML 格式，可考虑使用 v1.5.3 ，该版本支持旧版 `config.env` 配置，但我们不保证旧版本的功能可用性，旧版文件格式如下：  
 <p style="color:red">（请注意该格式的配置文件自 v1.6.0 不再被支持）</p>
 
 ``` Java
@@ -168,7 +168,7 @@ ql repo https://github.com/0-8-4/miui-auto-tasks.git miuitask utils|init utils|c
 
 ### ~~腾讯云函数~~
 云函数（Serverless Cloud Function，SCF）是腾讯提供的 Function-as-a-Service 服务。  
-(该版本暂时不会得到更新，目前版本较旧不建议使用)
+(因各种问题，该版本暂时不会得到更新，且目前版本较旧不建议使用)
 
 1. ~~下载最新 [SCF Release](https://github.com/0-8-4/miui-auto-tasks/releases/latest/download/miui-auto-tasks-scf.zip)~~
 2. 解压并修改其中的 `config.yaml` 配置文件，并重新压缩为 .zip 格式
