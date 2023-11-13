@@ -26,7 +26,7 @@ accounts:
     board-follow: false
     carrot-pull: false
 ONEPUSH:
-  notifier: telegram
+  notifier: false
   params:
     title:
     markdown: false
@@ -107,6 +107,71 @@ CARROT_PULL='N'
 BROWSE_SPECIALPAGE='N'
 VERSION="v1.5.2"
 ```
+#### 推送参数
+推送基于onepush
+
+推送名称 / notifier: bark
+
+参数大全 / params: {'required': ['key'], 'optional': ['title', 'sound', 'isarchive', 'icon', 'group', 'url', 'copy', 'autocopy']}
+
+推送名称 / notifier: custom
+
+参数大全 / params: {'required': ['url'], 'optional': ['method', 'datatype', 'data']}
+
+推送名称 / notifier: dingtalk
+
+参数大全 / params: {'required': ['token'], 'optional': ['title', 'secret', 'markdown']}
+
+推送名称 / notifier: discord
+
+参数大全 / params: {'required': ['webhook'], 'optional': ['title', 'username', 'avatar_url', 'color']}
+
+推送名称 / notifier: pushplus
+
+参数大全 / params: {'required': ['token'], 'optional': ['title', 'topic', 'markdown']}
+
+推送名称 / notifier: qmsg
+
+参数大全 / params: {'required': ['key'], 'optional': ['title', 'mode', 'qq']}
+
+推送名称 / notifier: serverchan
+
+参数大全 / params: {'required': ['sckey', 'title'], 'optional': []}
+
+推送名称 / notifier: serverchanturbo
+
+参数大全 / params: {'required': ['sctkey', 'title'], 'optional': ['channel', 'openid']}
+
+推送名称 / notifier: telegram
+
+参数大全 / params: {'required': ['token', 'userid'], 'optional': ['title', 'api_url']}
+
+推送名称 / notifier: wechatworkapp
+
+参数大全 / params: {'required': ['corpid', 'corpsecret', 'agentid'], 'optional': ['title', 'touser', 'markdown']}
+
+推送名称 / notifier: wechatworkbot
+
+参数大全 / params: {'required': ['key'], 'optional': ['title', 'markdown']}
+
+required为必填参数，optional为选填参数   
+
+配置参考：
+``` YAML
+ONEPUSH:
+notifier: telegram
+params:
+title:
+markdown: false
+token: 123456789:XXXXXXXXXXXXXXXXXXXXXXXX
+userid: 114514
+ONEPUSH:
+notifier: pushplus
+params:
+title:
+token: XXXXXXXXXXXXXXXXXXXXXXXX
+markdown: false
+```
 
 ### 手动执行
 1. 安装依赖  
@@ -147,24 +212,25 @@ o1si/miui-auto-tasks:latest
 ### 青龙面板
 1. 确保你已安装并配置好[青龙面板](https://github.com/whyour/qinglong)  
 
-2. 在青龙面板的 `依赖管理` 中，依次使用下方名称新建四个类型为`Python3`的依赖  
+2. 在青龙面板的 `依赖管理` 中，依次使用下方名称新建四个类型为 `Python3` 的依赖  
 ```
 requests
 python-dotenv
 PyYAML
+crypto
 onepush
 ```
 **注意**：如依赖列表中已有上方四个依赖则无需重复建立  
 
-3. 在青龙面板的`订阅管理`中点击`新建订阅`，将下方命令参数复制到新建订阅窗口的`名称`中后手动设置定时规则，指定类型为`interval` `每 1 天`后点击确定，然后运行订阅并禁用订阅的自动运行，如不禁用将导致配置文件被覆盖。
+3. 在青龙面板的`订阅管理`中点击 `新建订阅` ，将下方命令参数复制到新建订阅窗口的 `名称` 中后手动设置定时规则，指定类型为 `interval` `每 1 天` 后点击确定，然后运行订阅并禁用订阅的自动运行，如不禁用将导致配置文件被覆盖。
 
 ```
 ql repo https://github.com/0-8-4/miui-auto-tasks.git miuitask utils|init utils|config master py|yaml
 ```
 
-4. 在青龙面板的`脚本管理`中点击`0-8-4_miui-auto-tasks_master`文件夹，选中`config.yaml`文件，参照本Wiki的配置文件释义进行编辑并保存
+4. 在青龙面板的`脚本管理`中点击 `0-8-4_miui-auto-tasks_master` 文件夹，选中 `config.yaml` 文件，参照本Wiki的配置文件释义进行编辑并保存
 
-5. 在青龙面板的`定时任务`中运行名称为`miuitasks.py`的任务，查看日志检查确定成功运行即可
+5. 在青龙面板的`定时任务`中运行名称为 `miuitasks.py` 的任务，查看日志检查确定成功运行即可
 
 ### ~~腾讯云函数~~
 云函数（Serverless Cloud Function，SCF）是腾讯提供的 Function-as-a-Service 服务。  
