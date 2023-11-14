@@ -225,7 +225,7 @@ onepush
 3. 在青龙面板的`订阅管理`中点击 `新建订阅` ，将下方命令参数复制到新建订阅窗口的 `名称` 中后手动设置定时规则，指定类型为 `interval` `每 1 天` 后点击确定，然后运行订阅并禁用订阅的自动运行，如不禁用将导致配置文件被覆盖。
 
 ```
-ql repo https://github.com/0-8-4/miui-auto-tasks.git miuitask utils|init utils|config master py|yaml
+ql repo https://github.com/0-8-4/miui-auto-tasks.git miuitask utils|init utils|config master py|yaml｜sh
 ```
 
 4. 在青龙面板的`脚本管理`中点击 `0-8-4_miui-auto-tasks_master` 文件夹，选中 `config.yaml` 文件，参照本Wiki的配置文件释义进行编辑并保存
