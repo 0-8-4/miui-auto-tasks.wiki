@@ -100,19 +100,19 @@ ONEPUSH:
 - user_agent  
   登录小米账户的浏览器 User-Agent  
   可用此 [工具](https://tool.chinaz.com/useragent) 查看当前浏览器的 User-Agent  
-- Check_In  
+- CheckIn  
   社区成长值签到，启用功能意味着你愿意自行承担相关风险。如需启用，将 `false` 改为 `true`
-- Browse_User_Page  
+- BrowseUserPage  
   社区浏览个人主页10秒，启用功能意味着你愿意自行承担相关风险。如需启用，将 `false` 改为 `true`
-- Browse_Post  
+- BrowsePost  
   社区浏览帖子10秒，启用功能意味着你愿意自行承担相关风险。如需启用，将 `false` 改为 `true`
-- Thumb_Up  
+- ThumbUp  
   点赞帖子，启用功能意味着你愿意自行承担相关风险。如需启用，将 `false` 改为 `true`
-- Browse_Special_Page  
+- BrowseSpecialPage  
   社区在活动期间可能会出现限时的“浏览指定专题页”任务，启用功能意味着你愿意自行承担相关风险。如需启用，将 `false` 改为 `true`
-- Board_Follow  
+- BoardFollow  
   社区可能会出现限时的“加入圈子”任务，启用功能意味着你愿意自行承担相关风险。如需启用，将 `false` 改为 `true`
-- carrot_pull  
+- CarrotPull  
   社区拔萝卜，启用功能意味着你愿意自行承担相关风险。如需启用，将 `false` 改为 `true`
 - ONEPUSH  
   推送相关配置，详情请见 [推送参数](#推送参数)
@@ -127,25 +127,25 @@ accounts:
     password: abc123
     cookies: aabbcc123456
     user-agent: 'Mozilla/5.0 (Android 11; Mobile; rv:95.0) Gecko/95.0 Firefox/95.0'
-    check-in: false
-    browse-user-page: false
-    browse-post: false
-    thumb-up: false
-    browse-specialpage: false
-    board-follow: false
-    carrot-pull: false
+    CheckIn: false
+    BrowseUserPage: false
+    BrowsePost: false
+    ThumbUp: false
+    BrowseSpecialPage: false
+    BoardFollow: false
+    CarrotPull: false
     # 账号 2
   - uid: 100001
     password: abc123
     cookies: aabbcc123456
     user-agent: 'Mozilla/5.0 (Android 11; Mobile; rv:95.0) Gecko/95.0 Firefox/95.0'
-    check-in: false
-    browse-user-page: false
-    browse-post: false
-    thumb-up: false
-    browse-specialpage: false
-    board-follow: false
-    carrot-pull: false
+    CheckIn: false
+    BrowseUserPage: false
+    BrowsePost: false
+    ThumbUp: false
+    BrowseSpecialPage: false
+    BoardFollow: false
+    CarrotPull: false
 ```
 
 ### 推送参数
