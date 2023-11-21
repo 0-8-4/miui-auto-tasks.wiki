@@ -75,13 +75,13 @@ accounts:
     password: <string>
     cookies: <string>
     user_agent: <string>
-    Check_In: <bool>
-    Browse_User_Page: <bool>
-    Browse_Post: <bool>
-    Thumb_Up: <bool>
-    Browse_Special_Page: <bool>
-    Board_Follow: <bool>
-    carrot_pull: <bool>
+    CheckIn: <bool>
+    BrowseUserPage: <bool>
+    BrowsePost: <bool>
+    ThumbUp: <bool>
+    BrowseSpecialPage: <bool>
+    BoardFollow: <bool>
+    CarrotPull: <bool>
 ONEPUSH:
     notifier: <string>
     params:
