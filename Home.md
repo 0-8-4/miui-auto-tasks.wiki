@@ -9,44 +9,37 @@
 您也可以自行按照下方配置文件样例进行配置后放入对应目录后使用  
 请务必在正确配置后开始使用，与配置有关的部分请参照 [配置文件](#配置文件)
 
-### 手动执行
+### 传统安装方法
 1. 安装依赖  
     `pip install -r requirements.txt`  
 2. 执行  
     `python miuitask.py`
 
-**注意**：确保当前安装的 Python 版本 >= 3.8
+### 推荐安装方法
+1. 安装依赖
+    `pip install pdm`
+    `pdm install`
+2. 执行
+    `pdm run python miuitask.py`
+
+> [!Warning]
+> 确保当前安装的 Python 版本 >= 3.8 \
+> 最好安装python3.11
 
 ### Docker
 1. 拉取镜像  
-    `docker pull o1si/miui-auto-tasks:latest`
-2. 手动在你希望的地方创建一个目录 `data`
-3. 用以下命令，直接运行容器，同时会将 `data/` 挂载到容器中，然后修改 `data/` 中的 `config.yaml`，并重启容器。
-
 ```
+docker pull o1si/miui-auto-tasks:latest
+
 docker run -d \
 -v /path/to/your_data:/srv/data \
+-v /path/to/your_logs:/srv/logs \
 -e TZ=Asia/Shanghai \
+--name miuitask \
 o1si/miui-auto-tasks:latest
 ```
-**注意**：默认将于每天 04:00 进行签到  
-
-**定时任务**  
-若有自定义执行时间的需求，创建一个 LINUX `crontab` 文件，其格式为  
-`* * * * * python /srv/miuitask.py`
-
-创建 Docker 容器时挂载到容器路径 `/var/spool/cron/crontabs/root`
-
-``` Docker
-docker run -d \
--v /path/to/your_data:/srv/data \
--v /path/to/crontab:/var/spool/cron/crontabs/root \
--e TZ=Asia/Shanghai \
-o1si/miui-auto-tasks:latest
-```
-
-**Crontab 在线工具**
-- [crontab guru](https://crontab.guru/)
+> [!warning]
+> docker配置自动运行需要你配置在`data`文件夹下的`config.yaml`的时间键值
 
 ### 青龙面板
 1. 确保你已安装并配置好[青龙面板](https://github.com/whyour/qinglong)  
@@ -70,6 +63,9 @@ ql repo https://github.com/0-8-4/miui-auto-tasks.git miuitask|firstrun utils|ini
 
 默认配置文件的结构如下：  
 ``` YAML
+preference:
+    hour: <int>
+    minute: <int>
 accounts:
 -   uid: '<string>'
     password: <string>
@@ -91,6 +87,10 @@ ONEPUSH:
 ```
 
 选项含义：
+- hour  
+  定时启动的时间(时)
+- minute  
+  定时启动的时间(分)
 - uid  
   账户ID，并非账户用户名或手机号
 - password  
