@@ -17,8 +17,7 @@
 
 ### 推荐安装方法
 1. 安装依赖
-    `pip install pdm`
-    `pdm install`
+    `pip install pdm && pdm install`
 2. 执行
     `pdm run python miuitask.py`
 
