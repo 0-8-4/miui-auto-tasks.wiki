@@ -95,7 +95,8 @@ ONEPUSH:
 - password  
   账户的密码，也可以是其 MD5 哈希
 - cookies  
-  账户的Cookie，可以自己手动抓取填写，也可以由程序在登陆后获取
+  账户的Cookie，可以自己手动抓取填写，也可以由程序在登陆后获取 \
+  注意复制出来的cookies一般是str类型，你应该删除`{}`后再填写
 - user_agent  
   登录小米账户的浏览器 User-Agent  
   可用此 [工具](https://tool.chinaz.com/useragent) 查看当前浏览器的 User-Agent  
