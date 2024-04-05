@@ -65,9 +65,6 @@ ql repo https://github.com/0-8-4/miui-auto-tasks.git miuitask|firstrun utils|ini
 
 默认配置文件的结构如下：  
 ``` YAML
-preference:
-    hour: <int>
-    minute: <int>
 accounts:
 -   uid: '<string>'
     password: <string>
@@ -89,10 +86,6 @@ ONEPUSH:
 ```
 
 选项含义：
-- hour  
-  定时启动的时间(时)
-- minute  
-  定时启动的时间(分)
 - uid  
   账户ID，并非账户用户名或手机号
 - password  
