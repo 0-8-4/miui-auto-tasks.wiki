@@ -43,7 +43,7 @@ o1si/miui-auto-tasks:latest
 ### 青龙面板
 1. 确保你已安装并配置好[青龙面板](https://github.com/whyour/qinglong)  
 
-   1. 如果阁下实在是不知道怎么操作第二部步骤，可以尝试使用[一件部署](https://sbmi.ba7jcm.top/install) (鸣谢@BA7JCM)
+   1. 如果阁下实在是不知道怎么操作第二部步骤，可以尝试使用[一件部署](https://sbmi.084084.xyz/install) (鸣谢@BA7JCM)
    
 
 2. 在青龙面板的`订阅管理`中点击 `新建订阅` ，将下方命令参数复制到新建订阅窗口的 `名称` 中后手动设置定时规则，指定类型为 `interval` `每 1 天` 后点击确定，然后运行订阅并禁用订阅的自动运行，如不禁用将导致配置文件被覆盖。
@@ -63,16 +63,20 @@ ql repo https://github.com/0-8-4/miui-auto-tasks.git miuitask|firstrun utils|ini
 
 `config.yaml` 支持为多账号进行配置，可根据以下配置文档进行配置。
 
-默认配置文件的结构如下：  
+默认配置文件的结构如下(有可能会过时，运行一次项目主程序会自动生成一份配置文件在`$priject_home/data/`)：  
 ``` YAML
 preference:
-    hour: <int>
-    minute: <int>
+    geetest_url: ''
+    geetest_params: {}
+    geetest_data: {}
 accounts:
 -   uid: '<string>'
     password: <string>
     cookies: <string>
+    login_user_agent: <string>
     user_agent: <string>
+    device: <string>
+    device_model: <string>
     CheckIn: <bool>
     BrowseUserPage: <bool>
     BrowsePost: <bool>
